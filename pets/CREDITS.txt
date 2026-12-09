@@ -1,0 +1,27 @@
+The sprites of the bundled pets are public domain (CC0 1.0), from OpenGameArt:
+
+Puppy (brown, black, white)
+    "Dog spritesheets" by Jason-of-GDN
+    https://opengameart.org/content/dog-spritesheets
+
+Hound
+    "Dog Sprites" by Shepardskin
+    https://opengameart.org/content/dog-sprites
+
+Alley cat
+    "Cat sprites" by Shepardskin
+    https://opengameart.org/content/cat-sprites
+
+Tabby kitten
+    "Cute kitty animated set" by kotnaszynce
+    https://opengameart.org/content/cute-kitty-animated-set
+
+Bear, boar, deer, fox, rabbit, wolf
+    "Animated Wild Animals" by ScratchIO
+    https://opengameart.org/content/animated-wild-animals
+
+Spider (3D)
+    "Spider" by br-n518 (frames scaled to half size)
+    https://opengameart.org/content/spider-2
+
+Thank you to the artists. The sheets were repacked into a uniform grid.
