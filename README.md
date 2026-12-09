@@ -16,9 +16,9 @@ Critters only paints on top of the editor. It never changes your file, never mov
 
 ## Install
 
-1. Download `Critters-x64.zip` from the [latest release](../../releases/latest).
+1. Download the x64 zip from the [latest release](../../releases/latest).
 2. Close Notepad++.
-3. Unzip the `Critters` folder into the Notepad++ `plugins` folder.
+3. Unzip it into a new folder `plugins\Critters` inside the Notepad++ folder, so you get `plugins\Critters\Critters.dll`.
 4. Start Notepad++ and open **Plugins > Critters**.
 
 Needs the 64-bit Notepad++.
