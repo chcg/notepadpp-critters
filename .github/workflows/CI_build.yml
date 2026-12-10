@@ -1,0 +1,45 @@
+name: CI_build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+
+    runs-on: windows-2022
+    env:
+      Projectname: Critters
+    strategy:
+      fail-fast: false
+      matrix:
+        build_configuration: [Release]
+        build_platform: [x64]
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v7
+
+    - name: Add msbuild to PATH
+      uses: microsoft/setup-msbuild@v3
+
+    - name: Build of plugin dll Release via scripts
+      working-directory: .\
+      run: |
+           .\build.bat
+
+    - uses: jixxed/get-tag@3.0.1
+      id: tagName
+
+    - name: zip artifacts for ${{ matrix.build_platform }}
+      run: 7z a ${{ env.Projectname }}-${{ steps.tagName.outputs.tag }}-${{ matrix.build_platform }}.zip .\build\${{ env.Projectname }}.dll
+
+    - name: Archive artifacts for ${{ matrix.build_platform }}
+      uses: actions/upload-artifact@v7
+      with:
+          path: ./build/${{ env.Projectname }}-${{ steps.tagName.outputs.tag }}-${{ matrix.build_platform }}.zip
+          archive: false
+
+    - name: Create release on tagging
+      uses: softprops/action-gh-release@v3
+      if: startsWith(github.ref, 'refs/tags/')
+      with:
+          files: ${{ env.Projectname }}-*-${{ matrix.build_platform }}.zip
